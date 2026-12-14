@@ -1,0 +1,139 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #183c36;
+  background: #f7f8f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.site-header {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 18% 20%, #e5edcf 0, transparent 38%),
+    radial-gradient(ellipse at 82% 78%, #cbded0 0, transparent 34%),
+    #edf2e4;
+}
+
+.header-content {
+  max-width: 700px;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #6b8269;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.site-header h1 {
+  margin: 0;
+  color: #21483d;
+  font-family: Georgia, "Batang", serif;
+  font-size: clamp(3rem, 8vw, 5rem);
+  letter-spacing: 0.08em;
+}
+
+.intro {
+  margin: 1rem 0 0;
+  color: #5e756b;
+  font-size: 1.05rem;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 0.45rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Batang", serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 500;
+}
+
+.section-heading > p {
+  margin: 0 0 0.25rem;
+  color: #718179;
+  font-size: 0.9rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  overflow: hidden;
+  padding: 1.5rem;
+  border: 1px solid #e4e9dc;
+  border-radius: 1rem;
+  background: #fffefa;
+  box-shadow: 0 8px 24px rgb(34 65 51 / 5%);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgb(34 65 51 / 10%);
+}
+
+.product-image {
+  display: block;
+  width: calc(100% + 3rem);
+  aspect-ratio: 1;
+  margin: -1.5rem -1.5rem 1.25rem;
+  object-fit: cover;
+  background: #edf2e4;
+}
+
+.product-card h3 {
+  margin: 0 0 0.55rem;
+  color: #244b3e;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.product-card .price {
+  margin: 0;
+  color: #718179;
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding: 3rem 1.25rem;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 0.75rem;
+  }
+}

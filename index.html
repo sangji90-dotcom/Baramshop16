@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>바람상점</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-content">
+        <p class="eyebrow">일상에 산뜻한 바람을</p>
+        <h1>바람상점</h1>
+        <p class="intro">매일 곁에 두고 싶은 작은 물건을 만나 보세요.</p>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="product-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">오늘의 발견</p>
+            <h2 id="product-title">바람을 담은 물건들</h2>
+          </div>
+          <p>오래도록 함께할 다정한 선택</p>
+        </div>
+        <div id="product-list" class="product-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
