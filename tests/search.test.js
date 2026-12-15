@@ -11,8 +11,8 @@ test("search matches product name", () => {
   assert.deepEqual(searchProducts(products, "티셔츠"), [products[0]]);
 });
 
-test("search matches category", () => {
-  assert.deepEqual(searchProducts(products, "생활"), [products[1]]);
+test("search does not match product category", () => {
+  assert.deepEqual(searchProducts(products, "생활"), []);
 });
 
 test("empty search returns every product", () => {

@@ -8,9 +8,13 @@
   </head>
   <body>
     <header class="site-header">
+      <img class="banner-image" src="./images/banner.svg" alt="" aria-hidden="true" />
       <div class="header-content">
+        <div class="brand-lockup">
+          <img class="site-logo" src="./images/logo.svg" alt="" aria-hidden="true" />
+          <h1>바람상점</h1>
+        </div>
         <p class="eyebrow">일상에 산뜻한 바람을</p>
-        <h1>바람상점</h1>
         <p class="intro">매일 곁에 두고 싶은 작은 물건을 만나 보세요.</p>
       </div>
     </header>
@@ -23,6 +27,16 @@
             <h2 id="product-title">바람을 담은 물건들</h2>
           </div>
           <p>오래도록 함께할 다정한 선택</p>
+        </div>
+        <div class="product-search">
+          <label for="product-search">상품명 검색</label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="상품명을 입력하세요"
+            autocomplete="off"
+            aria-controls="products"
+          />
         </div>
         <p id="message" role="status"></p>
         <ul id="products" class="products"></ul>
