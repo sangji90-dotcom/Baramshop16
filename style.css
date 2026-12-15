@@ -73,6 +73,30 @@ body {
   font-size: 1.05rem;
 }
 
+.product-browse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.5rem;
+  color: #fffefa;
+  background: #315d4d;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.product-browse:hover {
+  background: #244b3e;
+}
+
+.product-browse:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
 main {
   max-width: 1120px;
   margin: 0 auto;
@@ -220,9 +244,106 @@ main {
   outline-offset: 2px;
 }
 
+.cart-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #dfe6d9;
+}
+
+.cart-section h2 {
+  margin: 0 0 1.25rem;
+  color: #244b3e;
+  font-family: Georgia, "Batang", serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.cart-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e4e9dc;
+  border-radius: 0.75rem;
+  background: #fffefa;
+}
+
+.cart-item-details {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cart-item-name {
+  color: #244b3e;
+  font-weight: 600;
+}
+
+.cart-item-price {
+  color: #718179;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cart-item-controls label {
+  color: #244b3e;
+  font-weight: 600;
+}
+
+.cart-item-controls input {
+  width: 5rem;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid #b8c5b7;
+  border-radius: 0.5rem;
+  color: #183c36;
+  background: #fffefa;
+  font: inherit;
+}
+
+.cart-item-controls button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #315d4d;
+  border-radius: 0.5rem;
+  color: #fffefa;
+  background: #315d4d;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cart-item-controls input:focus-visible,
+.cart-item-controls button:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+#summary {
+  margin-bottom: 0;
+  color: #718179;
+}
+
 @media (min-width: 800px) {
   .products {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
@@ -237,5 +358,13 @@ main {
 
   .section-heading > p {
     margin-top: 0.75rem;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item-controls {
+    flex-wrap: wrap;
   }
 }
