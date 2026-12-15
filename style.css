@@ -81,10 +81,13 @@ main {
   font-size: 0.9rem;
 }
 
-.product-grid {
+.products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -122,6 +125,17 @@ main {
   margin: 0;
   color: #718179;
   font-size: 1rem;
+}
+
+.product-card button {
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fffefa;
+  background: #315d4d;
+  font: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 700px) {

@@ -1,6 +1,10 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { calculateCartTotal, addToCart, removeFromCart } = require("../cart");
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  calculateCartTotal,
+  addToCart,
+  removeFromCart,
+} from "../cart.js";
 
 const products = [
   { id: 1, price: 1000 },
@@ -21,7 +25,8 @@ test("addToCart combines the same product", () => {
 });
 
 test("removeFromCart removes a product", () => {
-  assert.deepEqual(removeFromCart([{ id: 1, quantity: 1 }, { id: 2, quantity: 1 }], 1), [
-    { id: 2, quantity: 1 },
-  ]);
+  assert.deepEqual(
+    removeFromCart([{ id: 1, quantity: 1 }, { id: 2, quantity: 1 }], 1),
+    [{ id: 2, quantity: 1 }],
+  );
 });

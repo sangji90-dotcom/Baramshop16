@@ -1,6 +1,6 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const { searchProducts } = require("../search");
+import test from "node:test";
+import assert from "node:assert/strict";
+import { searchProducts } from "../search.js";
 
 const products = [
   { id: 1, name: "캠퍼스 티셔츠", category: "의류" },
