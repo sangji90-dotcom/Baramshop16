@@ -6,9 +6,9 @@ import { filterProducts } from "./search.js";
   const searchInput =
     document.querySelector("#search") || document.querySelector("#product-search");
   const productImages = {
-    P01: "./images/mug.png",
-    P02: "./images/tote.webp",
-    P03: "./images/notebook.webp",
+    P01: "./images/mug_photo.png",
+    P02: "./images/pouch_photo.png",
+    P03: "./images/desk_scene.png",
   };
 
   try {
