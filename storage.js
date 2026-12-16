@@ -3,6 +3,9 @@ import { isValidQuantity } from "./cart.js";
 export const STORAGE_KEY = "baram-cart";
 
 export function saveCart(storage, cart) {
+  if (!storage || typeof storage.setItem !== "function") {
+    return;
+  }
   storage.setItem(STORAGE_KEY, JSON.stringify(cart));
 }
 
