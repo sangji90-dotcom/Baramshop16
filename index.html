@@ -4,6 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>바람상점</title>
+    <meta
+      name="description"
+      content="바람상점에서 매일 곁에 두고 싶은 머그컵, 에코백, 노트를 만나보세요."
+    />
+    <link
+      rel="canonical"
+      href="https://sangji90-dotcom.github.io/Baramshop16/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="바람상점" />
+    <meta property="og:title" content="바람상점 | 작은 물건으로 달라지는 일상" />
+    <meta
+      property="og:description"
+      content="매일 곁에 두고 싶은 다정한 물건을 천천히 둘러보세요."
+    />
+    <meta
+      property="og:url"
+      content="https://sangji90-dotcom.github.io/Baramshop16/"
+    />
+    <meta
+      property="og:image"
+      content="https://sangji90-dotcom.github.io/Baramshop16/images/mug_photo.png"
+    />
+    <meta property="og:image:width" content="768" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="바람상점 머그컵 상품 사진" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -22,6 +50,15 @@
             장바구니
             <span id="cart-count" aria-label="담긴 상품 수" aria-live="polite">0</span>
           </a>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="다크 모드 켜기"
+            aria-pressed="false"
+          >
+            ☾
+          </button>
         </div>
       </div>
     </nav>
@@ -105,6 +142,14 @@
           </div>
           <div class="product-tools">
             <p id="count"></p>
+            <button
+              id="favorites-filter"
+              class="favorites-filter"
+              type="button"
+              aria-pressed="false"
+            >
+              찜한 상품만 보기
+            </button>
             <label for="sort">정렬</label>
             <select id="sort">
               <option value="default">기본순</option>
@@ -115,6 +160,21 @@
         </div>
         <p id="message" role="status"></p>
         <ul id="products" class="products"></ul>
+      </section>
+
+      <section
+        id="recent-section"
+        class="recent-section"
+        aria-labelledby="recent-title"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEEP EXPLORING</p>
+            <h2 id="recent-title">최근 본 상품</h2>
+          </div>
+        </div>
+        <ul id="recent-products" class="recent-products"></ul>
       </section>
 
       <section class="cart-section" aria-labelledby="cart-title">
@@ -157,10 +217,109 @@
               <strong id="payable">0원</strong>
             </div>
             <p class="order-note">배송비는 주문 금액을 기준으로 계산됩니다.</p>
+            <button id="checkout-button" class="checkout-button" type="button" disabled>
+              주문하기
+            </button>
+            <p class="checkout-disclaimer">데모 주문이며 실제 결제는 진행되지 않습니다.</p>
           </aside>
         </div>
       </section>
     </main>
+
+    <dialog
+      id="product-dialog"
+      class="shop-dialog product-dialog"
+      aria-labelledby="detail-name"
+      aria-describedby="detail-description"
+    >
+      <div class="detail-dialog-layout">
+        <div class="detail-image-wrap">
+          <img id="detail-image" src="" alt="" />
+        </div>
+        <div class="detail-dialog-content">
+          <div class="detail-topline">
+            <p>BARAm SHOP</p>
+            <button id="detail-close" class="dialog-close" type="button" aria-label="상세 보기 닫기">
+              ×
+            </button>
+          </div>
+          <p id="detail-sku" class="detail-sku"></p>
+          <h2 id="detail-name"></h2>
+          <p id="detail-description"></p>
+          <strong id="detail-price" class="detail-price"></strong>
+          <button
+            id="detail-favorite"
+            class="favorite-toggle detail-favorite"
+            type="button"
+            aria-label="찜하기"
+            aria-pressed="false"
+          >
+            ♡
+          </button>
+          <button id="detail-add-button" class="checkout-button" type="button">
+            장바구니 담기
+          </button>
+          <section class="review-section" aria-labelledby="review-title">
+            <div class="review-heading">
+              <h3 id="review-title">상품 후기</h3>
+              <p id="review-summary"></p>
+            </div>
+            <ul id="review-list" class="review-list"></ul>
+            <form id="review-form" class="review-form">
+              <fieldset>
+                <legend>별점을 선택해 주세요</legend>
+                <div id="review-stars" class="review-stars" role="group" aria-label="별점 선택">
+                  <button type="button" data-rating="1" aria-label="1점" aria-pressed="false">★</button>
+                  <button type="button" data-rating="2" aria-label="2점" aria-pressed="false">★</button>
+                  <button type="button" data-rating="3" aria-label="3점" aria-pressed="false">★</button>
+                  <button type="button" data-rating="4" aria-label="4점" aria-pressed="false">★</button>
+                  <button type="button" data-rating="5" aria-label="5점" aria-pressed="true">★</button>
+                </div>
+              </fieldset>
+              <label for="review-text">후기 내용</label>
+              <textarea
+                id="review-text"
+                name="review"
+                rows="3"
+                maxlength="500"
+                required
+                placeholder="상품 사용 경험을 들려주세요."
+              ></textarea>
+              <button class="review-submit" type="submit">후기 등록</button>
+              <p class="review-storage-note">후기는 이 브라우저에 저장됩니다.</p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="order-complete-dialog"
+      class="shop-dialog order-complete-dialog"
+      aria-labelledby="order-complete-title"
+    >
+      <div class="order-complete-content">
+        <span class="order-success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">DEMO ORDER</p>
+        <h2 id="order-complete-title">주문이 완료되었습니다</h2>
+        <p class="order-complete-message">
+          주문 흐름 확인용 화면입니다. 실제 결제나 배송 요청은 발생하지 않았습니다.
+        </p>
+        <dl class="order-complete-details">
+          <div>
+            <dt>데모 주문 번호</dt>
+            <dd id="demo-order-number"></dd>
+          </div>
+          <div>
+            <dt>주문 금액</dt>
+            <dd id="demo-order-total"></dd>
+          </div>
+        </dl>
+        <a id="order-continue" class="checkout-button" href="#product-title">
+          쇼핑 계속하기
+        </a>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <a class="footer-brand" href="#top">바람상점</a>
@@ -170,6 +329,11 @@
         <a href="mailto:baramshop16@example.com">baramshop16@example.com</a>
       </p>
     </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true"></div>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="맨 위로 가기" hidden>
+      ↑ <span>맨 위로</span>
+    </button>
 
     <script type="module" src="./app.js"></script>
   </body>
