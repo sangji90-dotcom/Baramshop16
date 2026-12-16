@@ -1,5 +1,6 @@
 import { filterProducts } from "./search.js";
 import {
+  FREE_SHIPPING_MIN,
   addItem,
   removeItem,
   setQuantity,
@@ -19,6 +20,15 @@ import { loadCart, saveCart } from "./storage.js";
   const subtotalAmount = document.querySelector("#subtotal");
   const shippingAmount = document.querySelector("#shipping");
   const payableAmount = document.querySelector("#payable");
+  const shippingProgressText = document.querySelector(
+    "#shipping-progress-text",
+  );
+  const shippingProgressBar = document.querySelector(
+    "#shipping-progress-bar",
+  );
+  const shippingProgressFill = document.querySelector(
+    "#shipping-progress-fill",
+  );
   const checkoutButton = document.querySelector("#checkout-button");
   const themeToggle = document.querySelector("#theme-toggle");
   const favoritesFilter = document.querySelector("#favorites-filter");
@@ -71,15 +81,34 @@ import { loadCart, saveCart } from "./storage.js";
   };
   let toastTimeout = null;
 
-  function showToast(text) {
-    toast.textContent = text;
+  function hideToast() {
+    toast.classList.remove("is-visible");
+    toast.setAttribute("aria-hidden", "true");
+    backToTop.classList.remove("is-toast-visible");
+    clearTimeout(toastTimeout);
+    toastTimeout = null;
+  }
+
+  function showToast(text, withCartLink = false) {
+    toast.replaceChildren();
+    const message = document.createElement("span");
+    message.textContent = text;
+    toast.append(message);
+    if (withCartLink) {
+      const link = document.createElement("a");
+      link.href = "#cart-title";
+      link.textContent = "장바구니 보기";
+      link.addEventListener("click", hideToast);
+      toast.append(document.createTextNode(" · "), link);
+    }
+
     toast.setAttribute("aria-hidden", "false");
     toast.classList.add("is-visible");
+    backToTop.classList.add("is-toast-visible");
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
-      toast.classList.remove("is-visible");
-      toast.setAttribute("aria-hidden", "true");
-    }, 2200);
+      hideToast();
+    }, 3500);
   }
 
   function updateBackToTopVisibility() {
@@ -299,6 +328,28 @@ import { loadCart, saveCart } from "./storage.js";
       subtotalAmount.textContent = `${totals.subtotal.toLocaleString("ko-KR")}원`;
       shippingAmount.textContent = `${totals.shipping.toLocaleString("ko-KR")}원`;
       payableAmount.textContent = `${totals.payable.toLocaleString("ko-KR")}원`;
+      const progress = Math.min(
+        100,
+        (totals.subtotal / FREE_SHIPPING_MIN) * 100,
+      );
+      const remaining = Math.max(0, FREE_SHIPPING_MIN - totals.subtotal);
+      shippingProgressFill.style.width = `${progress}%`;
+      shippingProgressBar.setAttribute(
+        "aria-valuenow",
+        String(Math.round(progress)),
+      );
+      shippingProgressBar.setAttribute(
+        "aria-valuetext",
+        remaining === 0
+          ? "무료배송 적용"
+          : `${remaining.toLocaleString("ko-KR")}원 남음`,
+      );
+      shippingProgressText.textContent =
+        totals.subtotal === 0
+          ? "상품을 담으면 무료배송까지 안내해 드릴게요."
+          : remaining === 0
+            ? "무료배송 혜택이 적용됐어요!"
+            : `${remaining.toLocaleString("ko-KR")}원 더 담으면 무료배송!`;
 
       if (state.cart.length === 0) {
         summary.textContent = "장바구니가 비어 있습니다.";
@@ -537,7 +588,7 @@ import { loadCart, saveCart } from "./storage.js";
         selectedProduct &&
         update(() => addItem(state.cart, selectedProduct.id, 1))
       ) {
-        showToast("담았어요!");
+        showToast(`${selectedProduct.name}을 담았어요!`, true);
         productDialog.close();
       }
     });
@@ -681,7 +732,7 @@ import { loadCart, saveCart } from "./storage.js";
         addButton.setAttribute("aria-label", `${product.name} 장바구니 담기`);
         addButton.addEventListener("click", () => {
           if (update(() => addItem(state.cart, product.id, 1))) {
-            showToast("담았어요!");
+            showToast(`${product.name}을 담았어요!`, true);
           }
         });
 
