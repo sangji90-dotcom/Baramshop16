@@ -1,26 +1,76 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadCart, saveCart } from "../storage.js";
+import { loadCart, saveCart, STORAGE_KEY } from "../storage.js";
 
-function createMemoryStorage(initialValue = null) {
+const products = [
+  { id: "P01", name: "머그컵", price: 12000 },
+  { id: "P02", name: "에코백", price: 18000 },
+  { id: "P03", name: "노트", price: 5000 },
+];
+
+function fakeStorage(initialValue = null) {
   let value = initialValue;
   return {
-    getItem() {
+    getItem(key) {
+      assert.equal(key, STORAGE_KEY);
       return value;
     },
-    setItem(_key, nextValue) {
+    setItem(key, nextValue) {
+      assert.equal(key, STORAGE_KEY);
+      assert.equal(typeof nextValue, "string");
       value = nextValue;
     },
   };
 }
 
-test("cart is saved and restored", () => {
-  const storage = createMemoryStorage();
-  saveCart([{ id: 1, quantity: 2 }], storage);
-  assert.deepEqual(loadCart(storage), [{ id: 1, quantity: 2 }]);
+test("잘못된 저장 데이터는 경고와 함께 빈 장바구니로 복구", () => {
+  const result = loadCart(fakeStorage("not-json"), products);
+
+  assert.deepEqual(result, {
+    cart: [],
+    warning: "저장된 장바구니를 읽지 못해 비웠습니다.",
+  });
 });
 
-test("invalid saved data is treated as an empty cart", () => {
-  const storage = createMemoryStorage("invalid-json");
-  assert.deepEqual(loadCart(storage), []);
+test("저장한 장바구니를 그대로 복원", () => {
+  const storage = fakeStorage();
+  saveCart(storage, [{ productId: "P01", quantity: 2 }]);
+
+  assert.deepEqual(loadCart(storage, products), {
+    cart: [{ productId: "P01", quantity: 2 }],
+    warning: null,
+  });
+});
+
+test("저장값이 없으면 빈 장바구니", () => {
+  assert.deepEqual(loadCart(fakeStorage(), products), {
+    cart: [],
+    warning: null,
+  });
+});
+
+test("깨진 JSON은 빈 장바구니로 복구", () => {
+  const result = loadCart(fakeStorage('[{"productId":'), products);
+
+  assert.deepEqual(result.cart, []);
+});
+
+test("배열이 아니면 빈 장바구니로 복구", () => {
+  const result = loadCart(fakeStorage('{"total":1}'), products);
+
+  assert.deepEqual(result.cart, []);
+});
+
+test("없는 상품 ID와 잘못된 수량만 빼고 복원", () => {
+  const storage = fakeStorage();
+  saveCart(storage, [
+    { productId: "P01", quantity: 2 },
+    { productId: "P99", quantity: 1 },
+    { productId: "P02", quantity: -5 },
+  ]);
+
+  assert.deepEqual(loadCart(storage, products), {
+    cart: [{ productId: "P01", quantity: 2 }],
+    warning: "일부 항목이 올바르지 않아 제외했습니다.",
+  });
 });
