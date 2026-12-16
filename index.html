@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="announcement-bar">
+      <p>바람상점 · 일상에 산뜻한 바람을</p>
+    </div>
     <nav class="site-nav" aria-label="주요 메뉴">
       <div class="site-nav-inner">
         <a class="nav-brand" href="#top">
@@ -25,47 +28,110 @@
 
     <header class="site-header" id="top">
       <img class="banner-image" src="./images/banner.svg" alt="" aria-hidden="true" />
-      <div class="header-content">
-        <div class="brand-lockup">
-          <img class="site-logo" src="./images/logo.svg" alt="" aria-hidden="true" />
-          <h1>바람상점</h1>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="hero-kicker">BARAm SHOP · DAILY OBJECTS</p>
+          <h1>작은 물건으로<br />달라지는 일상</h1>
+          <p class="intro">
+            매일 곁에 두고 싶은 다정한 물건을 천천히 둘러보세요.
+          </p>
+          <a class="product-browse" href="#product-title">
+            상품 둘러보기 <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <p class="eyebrow">일상에 산뜻한 바람을</p>
-        <p class="intro">매일 곁에 두고 싶은 작은 물건을 만나 보세요.</p>
-        <a class="product-browse" href="#product-title">상품 둘러보기</a>
+        <a class="hero-showcase" href="#product-title" aria-label="상품 둘러보기">
+          <img src="./images/pouch_photo.png" alt="에코백 상품 사진" />
+          <span class="hero-showcase-caption">
+            <span>DAILY OBJECTS</span>
+            <strong>일상에 산뜻한 바람을</strong>
+          </span>
+        </a>
       </div>
     </header>
 
     <main>
-      <section aria-labelledby="product-title">
+      <section class="shop-section" aria-labelledby="product-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">오늘의 발견</p>
-            <h2 id="product-title">바람을 담은 물건들</h2>
+            <p class="eyebrow">바람상점의 셀렉션</p>
+            <h2 id="product-title">모든 상품</h2>
           </div>
-          <p>오래도록 함께할 다정한 선택</p>
+          <p>필요한 일상 소품을 찾아 장바구니에 담아보세요.</p>
         </div>
-        <div class="product-search">
-          <label for="product-search">상품명 검색</label>
-          <input
-            id="product-search"
-            type="search"
-            placeholder="상품명을 입력하세요"
-            autocomplete="off"
-            aria-controls="products"
-          />
+        <div class="product-toolbar">
+          <div class="product-search">
+            <label for="product-search">상품명 검색</label>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="어떤 상품을 찾으세요?"
+              autocomplete="off"
+              aria-controls="products"
+            />
+          </div>
+          <div class="product-tools">
+            <p id="count"></p>
+            <label for="sort">정렬</label>
+            <select id="sort">
+              <option value="default">기본순</option>
+              <option value="price-asc">낮은 가격순</option>
+              <option value="price-desc">높은 가격순</option>
+            </select>
+          </div>
         </div>
         <p id="message" role="status"></p>
-        <p id="count"></p>
         <ul id="products" class="products"></ul>
       </section>
 
       <section class="cart-section" aria-labelledby="cart-title">
-        <h2 id="cart-title">장바구니</h2>
-        <ul id="cart" class="cart-list"></ul>
-        <p id="summary" role="status">장바구니가 비어 있습니다.</p>
+        <div class="cart-heading">
+          <div>
+            <p class="eyebrow">YOUR SHOPPING BAG</p>
+            <h2 id="cart-title">장바구니</h2>
+          </div>
+          <a class="continue-shopping" href="#product-title">쇼핑 계속하기</a>
+        </div>
+        <p id="summary" class="visually-hidden" role="status"></p>
+        <div class="cart-layout">
+          <div class="cart-content">
+            <div class="cart-table-heading" aria-hidden="true">
+              <span>상품 정보</span>
+              <span>수량 · 상품 금액</span>
+            </div>
+            <ul id="cart" class="cart-list"></ul>
+            <div id="cart-empty" class="cart-empty">
+              <span class="empty-bag-icon" aria-hidden="true"></span>
+              <h3>장바구니가 비어 있어요</h3>
+              <p>마음에 드는 상품을 담아보세요.</p>
+              <a class="empty-cart-link" href="#product-title">상품 둘러보기</a>
+            </div>
+          </div>
+          <aside class="order-summary" aria-labelledby="order-summary-title">
+            <h3 id="order-summary-title">주문 요약</h3>
+            <dl>
+              <div>
+                <dt>상품 금액</dt>
+                <dd id="subtotal">0원</dd>
+              </div>
+              <div>
+                <dt>배송비</dt>
+                <dd id="shipping">0원</dd>
+              </div>
+            </dl>
+            <div class="order-total">
+              <span>총 결제 금액</span>
+              <strong id="payable">0원</strong>
+            </div>
+            <p class="order-note">배송비는 주문 금액을 기준으로 계산됩니다.</p>
+          </aside>
+        </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#top">바람상점</a>
+      <p>일상에 산뜻한 바람을, 오래 곁에 둘 작은 물건들.</p>
+    </footer>
 
     <script type="module" src="./app.js"></script>
   </body>
