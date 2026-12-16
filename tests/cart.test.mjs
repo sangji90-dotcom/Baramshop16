@@ -1,7 +1,15 @@
 // tests/cart.test.mjs : 장바구니와 가격 계산 테스트  
 import test from 'node:test';  
 import assert from 'node:assert/strict';  
-import { addItem, setQuantity, removeItem, total, summarize, shippingFee } from '../cart.js';
+import {
+  addItem,
+  setQuantity,
+  removeItem,
+  total,
+  summarize,
+  shippingFee,
+  totalQuantity,
+} from '../cart.js';
 
 const products = [
   { id: 'P01', name: '머그컵', price: 12000 },
@@ -23,6 +31,16 @@ test('잘못된 수량 변경은 기존 장바구니를 바꾸지 않음', () =>
 
 test('삭제하면 빈 장바구니', () => {  
   assert.deepEqual(removeItem([{ productId: 'P01', quantity: 2 }], 'P01'), []);  
+});
+
+test('장바구니 배지는 종류가 아니라 전체 수량을 셈', () => {
+  assert.equal(
+    totalQuantity([
+      { productId: 'P01', quantity: 2 },
+      { productId: 'P02', quantity: 1 },
+    ]),
+    3,
+  );
 });
 
 test('빈 장바구니의 합계는 0원', () => {

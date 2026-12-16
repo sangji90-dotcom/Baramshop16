@@ -1,10 +1,18 @@
 import { filterProducts } from "./search.js";
-import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
+import {
+  addItem,
+  removeItem,
+  setQuantity,
+  summarize,
+  totalQuantity,
+} from "./cart.js";
+import { loadCart, saveCart } from "./storage.js";
 
 (async function showProducts() {
   const productList = document.querySelector("#products");
   const message = document.querySelector("#message");
   const cartList = document.querySelector("#cart");
+  const cartCount = document.querySelector("#cart-count");
   const summary = document.querySelector("#summary");
   const state = { cart: [] };
   const searchInput =
@@ -36,8 +44,15 @@ import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
       return;
     }
 
+    const restoredCart = loadCart(localStorage, originalProducts);
+    state.cart = restoredCart.cart;
+    if (restoredCart.warning) {
+      message.textContent = restoredCart.warning;
+    }
+
     function renderCart() {
       cartList.replaceChildren();
+      cartCount.textContent = String(totalQuantity(state.cart));
       const totals = summarize(state.cart, originalProducts);
       if (state.cart.length === 0) {
         summary.textContent = "장바구니가 비어 있습니다.";
@@ -103,6 +118,7 @@ import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
     function update(change) {
       try {
         state.cart = change();
+        saveCart(localStorage, state.cart);
         message.textContent = "";
       } catch (error) {
         if (!(error instanceof RangeError)) throw error;

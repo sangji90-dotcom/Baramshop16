@@ -1,17 +1,35 @@
-export const STORAGE_KEY = "shop-cart";
+import { isValidQuantity } from "./cart.js";
 
-export function loadCart(storage = globalThis.localStorage) {
-  if (!storage) return [];
+export const STORAGE_KEY = "baram-cart";
 
-  try {
-    const value = JSON.parse(storage.getItem(STORAGE_KEY));
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
+export function saveCart(storage, cart) {
+  storage.setItem(STORAGE_KEY, JSON.stringify(cart));
 }
 
-export function saveCart(items, storage = globalThis.localStorage) {
-  if (!storage) return;
-  storage.setItem(STORAGE_KEY, JSON.stringify(items));
+export function loadCart(storage, products) {
+  let cart;
+  try {
+    cart = JSON.parse(storage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return { cart: [], warning: "저장된 장바구니를 읽지 못해 비웠습니다." };
+  }
+
+  if (!Array.isArray(cart)) {
+    return { cart: [], warning: "저장된 장바구니 형식이 달라 비웠습니다." };
+  }
+
+  const validCart = cart.filter(
+    (item) =>
+      item &&
+      products.some((product) => product.id === item.productId) &&
+      isValidQuantity(item.quantity),
+  );
+
+  return {
+    cart: validCart,
+    warning:
+      validCart.length === cart.length
+        ? null
+        : "일부 항목이 올바르지 않아 제외했습니다.",
+  };
 }

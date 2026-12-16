@@ -40,6 +40,10 @@ export function removeItem(cart, productId) {
   return cart.filter((item) => item.productId !== productId);
 }
 
+export function totalQuantity(cart) {
+  return cart.reduce((quantity, item) => quantity + item.quantity, 0);
+}
+
 export function toLines(cart, products) {
   return cart.map((item) => {
     const product = products.find((candidate) => candidate.id === item.productId);

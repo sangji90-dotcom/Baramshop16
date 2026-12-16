@@ -7,7 +7,23 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <header class="site-header">
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <div class="site-nav-inner">
+        <a class="nav-brand" href="#top">
+          <img src="./images/logo.svg" alt="" aria-hidden="true" />
+          <span>바람상점</span>
+        </a>
+        <div class="nav-links">
+          <a href="#product-title">상품 보기</a>
+          <a class="nav-cart" href="#cart-title">
+            장바구니
+            <span id="cart-count" aria-label="담긴 상품 수" aria-live="polite">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="site-header" id="top">
       <img class="banner-image" src="./images/banner.svg" alt="" aria-hidden="true" />
       <div class="header-content">
         <div class="brand-lockup">
