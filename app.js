@@ -19,6 +19,17 @@ import { loadCart, saveCart } from "./storage.js";
   const subtotalAmount = document.querySelector("#subtotal");
   const shippingAmount = document.querySelector("#shipping");
   const payableAmount = document.querySelector("#payable");
+  const featuredImage = document.querySelector("#featured-image");
+  const featuredName = document.querySelector("#featured-name");
+  const featuredDescription = document.querySelector("#featured-description");
+  const featuredPosition = document.querySelector("#featured-position");
+  const featuredPrice = document.querySelector("#featured-price");
+  const featuredIndicators = document.querySelector("#featured-indicators");
+  const featuredPrevious = document.querySelector("#featured-previous");
+  const featuredNext = document.querySelector("#featured-next");
+  const featuredAutoplayToggle = document.querySelector(
+    "#featured-autoplay-toggle",
+  );
   const state = { cart: [] };
   const searchInput =
     document.querySelector("#search") || document.querySelector("#product-search");
@@ -27,6 +38,11 @@ import { loadCart, saveCart } from "./storage.js";
     P01: "./images/mug_photo.png",
     P02: "./images/pouch_photo.png",
     P03: "./images/desk_scene.png",
+  };
+  const productDescriptions = {
+    P01: "따뜻한 음료와 함께하는 하루의 작은 휴식.",
+    P02: "외출할 때 필요한 소지품을 담아 함께해요.",
+    P03: "떠오른 생각과 하루의 기록을 차곡차곡.",
   };
 
   try {
@@ -49,6 +65,102 @@ import { loadCart, saveCart } from "./storage.js";
       message.textContent = "등록된 상품이 없습니다.";
       return;
     }
+
+    let featuredIndex = 0;
+    let featuredTimer = null;
+    let autoplayEnabled = true;
+
+    function stopFeaturedAutoplay() {
+      if (featuredTimer !== null) {
+        clearInterval(featuredTimer);
+        featuredTimer = null;
+      }
+    }
+
+    function startFeaturedAutoplay() {
+      stopFeaturedAutoplay();
+      if (!autoplayEnabled || originalProducts.length < 2) return;
+
+      featuredTimer = setInterval(() => {
+        featuredIndex = (featuredIndex + 1) % originalProducts.length;
+        renderFeaturedProduct();
+      }, 3000);
+    }
+
+    function setFeaturedProduct(index) {
+      featuredIndex = index;
+      renderFeaturedProduct();
+      startFeaturedAutoplay();
+    }
+
+    function updateAutoplayControl() {
+      featuredAutoplayToggle.textContent = autoplayEnabled ? "일시정지" : "재생";
+      featuredAutoplayToggle.setAttribute(
+        "aria-label",
+        autoplayEnabled ? "상품 자동 넘김 일시정지" : "상품 자동 넘김 재생",
+      );
+      featuredAutoplayToggle.setAttribute(
+        "aria-pressed",
+        String(!autoplayEnabled),
+      );
+      featuredDescription.parentElement.setAttribute(
+        "aria-live",
+        autoplayEnabled ? "off" : "polite",
+      );
+    }
+
+    function renderFeaturedProduct() {
+      const product = originalProducts[featuredIndex];
+      featuredImage.src = productImages[product.id];
+      featuredImage.alt = `${product.name} 상품 사진`;
+      featuredName.textContent = product.name;
+      featuredDescription.textContent = productDescriptions[product.id];
+      featuredPosition.textContent =
+        `${String(featuredIndex + 1).padStart(2, "0")} / ${String(originalProducts.length).padStart(2, "0")}`;
+      featuredPrice.textContent = `${product.price.toLocaleString("ko-KR")}원`;
+
+      for (const [index, indicator] of Array.from(
+        featuredIndicators.children,
+      ).entries()) {
+        indicator.classList.toggle("is-active", index === featuredIndex);
+        indicator.setAttribute(
+          "aria-current",
+          index === featuredIndex ? "true" : "false",
+        );
+      }
+    }
+
+    originalProducts.forEach((product, index) => {
+      const indicator = document.createElement("button");
+      indicator.type = "button";
+      indicator.className = "featured-indicator";
+      indicator.setAttribute("aria-label", `${product.name} 소개 보기`);
+      indicator.addEventListener("click", () => {
+        setFeaturedProduct(index);
+      });
+      featuredIndicators.append(indicator);
+    });
+
+    featuredPrevious.addEventListener("click", () => {
+      setFeaturedProduct(
+        (featuredIndex - 1 + originalProducts.length) % originalProducts.length,
+      );
+    });
+    featuredNext.addEventListener("click", () => {
+      setFeaturedProduct((featuredIndex + 1) % originalProducts.length);
+    });
+    featuredAutoplayToggle.addEventListener("click", () => {
+      autoplayEnabled = !autoplayEnabled;
+      updateAutoplayControl();
+      if (autoplayEnabled) {
+        startFeaturedAutoplay();
+      } else {
+        stopFeaturedAutoplay();
+      }
+    });
+    updateAutoplayControl();
+    renderFeaturedProduct();
+    startFeaturedAutoplay();
 
     const restoredCart = loadCart(localStorage, originalProducts);
     state.cart = restoredCart.cart;

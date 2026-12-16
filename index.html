@@ -39,13 +39,47 @@
             상품 둘러보기 <span aria-hidden="true">→</span>
           </a>
         </div>
-        <a class="hero-showcase" href="#product-title" aria-label="상품 둘러보기">
-          <img src="./images/pouch_photo.png" alt="에코백 상품 사진" />
-          <span class="hero-showcase-caption">
-            <span>DAILY OBJECTS</span>
-            <strong>일상에 산뜻한 바람을</strong>
-          </span>
-        </a>
+        <div class="hero-showcase" role="group" aria-label="상품 소개">
+          <img
+            id="featured-image"
+            src="./images/mug_photo.png"
+            alt="머그컵 상품 사진"
+          />
+          <div class="hero-showcase-caption" aria-live="off">
+            <div class="featured-caption-top">
+              <span>DAILY OBJECTS</span>
+              <span id="featured-position">01 / 03</span>
+            </div>
+            <h2 id="featured-name">머그컵</h2>
+            <p id="featured-description">
+              따뜻한 음료와 함께하는 하루의 작은 휴식.
+            </p>
+            <div class="featured-footer">
+              <strong id="featured-price"></strong>
+              <a class="featured-product-link" href="#product-title">
+                상품 보기 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <div class="featured-controls" aria-label="상품 소개 넘기기">
+            <button id="featured-previous" type="button" aria-label="이전 상품">
+              ←
+            </button>
+            <div id="featured-indicators" class="featured-indicators"></div>
+            <button id="featured-next" type="button" aria-label="다음 상품">
+              →
+            </button>
+            <button
+              id="featured-autoplay-toggle"
+              class="featured-autoplay-toggle"
+              type="button"
+              aria-label="상품 자동 넘김 일시정지"
+              aria-pressed="false"
+            >
+              일시정지
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -131,6 +165,10 @@
     <footer class="site-footer">
       <a class="footer-brand" href="#top">바람상점</a>
       <p>일상에 산뜻한 바람을, 오래 곁에 둘 작은 물건들.</p>
+      <p class="footer-contact">
+        상품문의
+        <a href="mailto:baramshop16@example.com">baramshop16@example.com</a>
+      </p>
     </footer>
 
     <script type="module" src="./app.js"></script>
